@@ -1,6 +1,7 @@
 package com.moyu.reader;
 
 import com.intellij.openapi.actionSystem.AnAction;
+import com.intellij.openapi.actionSystem.ActionUpdateThread;
 import com.intellij.openapi.actionSystem.AnActionEvent;
 
 /**
@@ -20,6 +21,12 @@ public final class ImageToggleAction extends AnAction {
         if (panel != null && !panel.disposed) {
             panel.toggleImages();
         }
+    }
+
+    /** 2022.3 起 AnAction.update() 必须声明执行线程，否则 Plugin Verifier 判为兼容性问题。 */
+    @Override
+    public ActionUpdateThread getActionUpdateThread() {
+        return ActionUpdateThread.EDT;
     }
 
     @Override

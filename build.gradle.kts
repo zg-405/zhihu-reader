@@ -6,7 +6,7 @@ plugins {
 }
 
 group = "com.moyu"
-version = "1.0.0"
+version = "1.0.1"
 
 java {
     toolchain {
@@ -52,7 +52,7 @@ intellijPlatform {
 
         ideaVersion {
             // 不设 untilBuild，新版本 IDE 不会被挡
-            sinceBuild = "203"
+            sinceBuild = "231"
         }
     }
 

@@ -1,6 +1,7 @@
 package com.moyu.reader;
 
 import com.intellij.openapi.actionSystem.AnAction;
+import com.intellij.openapi.actionSystem.ActionUpdateThread;
 import com.intellij.openapi.actionSystem.AnActionEvent;
 import com.intellij.openapi.project.Project;
 import com.intellij.openapi.wm.ToolWindow;
@@ -34,6 +35,12 @@ public final class PanicAction extends AnAction {
         } else {
             window.activate(null, false, false);
         }
+    }
+
+    /** 2022.3 起 AnAction.update() 必须声明执行线程，否则 Plugin Verifier 判为兼容性问题。 */
+    @Override
+    public ActionUpdateThread getActionUpdateThread() {
+        return ActionUpdateThread.EDT;
     }
 
     @Override

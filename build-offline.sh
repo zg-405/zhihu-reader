@@ -8,8 +8,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-VERSION="1.0.0"
-ARTIFACT="zhihu-reader-1.0.0.zip"
+VERSION="1.0.1"
+ARTIFACT="zhihu-reader-1.0.1.zip"
 LIBDIR="zhihu-reader"
 
 IDEA_HOME="${IDEA_HOME:-}"

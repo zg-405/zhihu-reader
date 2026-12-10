@@ -3598,7 +3598,7 @@ public final class ZhihuReaderPanel extends JPanel implements Disposable {
         } catch (Throwable ignored) {
             // 读取失败（如非 jar 运行、IDE 沙箱限制）用内置常量兜底
         }
-        return "1.0.0"; // 与 plugin.xml 的 version 同步；仅作读取失败时的兜底
+        return "1.0.1"; // 与 plugin.xml 的 version 同步；仅作读取失败时的兜底
     }
 
     private void showHelp() {
