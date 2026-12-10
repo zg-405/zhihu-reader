@@ -51,7 +51,7 @@
 
 > 请选择安装 zip，不要选源码包；源码包没有 `lib/`，会报「无法加载描述符」。
 
-兼容范围：最低 IDE 2022.3（build 223），不设 `until-build`；产物是 Java 8 字节码，
+兼容范围：最低 IDE 2023.1（build 231），不设 `until-build`；产物是 Java 8 字节码，
 只依赖 `com.intellij.modules.platform`。本机实测环境：IntelliJ IDEA Ultimate 2026.2.1。
 
 **第一次必须设置 Cookie**：浏览器登录 `https://www.zhihu.com` → `F12` → `Network` →

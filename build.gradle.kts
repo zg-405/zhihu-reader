@@ -52,7 +52,7 @@ intellijPlatform {
 
         ideaVersion {
             // 不设 untilBuild，新版本 IDE 不会被挡
-            sinceBuild = "223"
+            sinceBuild = "231"
         }
     }
 
