@@ -6,9 +6,9 @@
     <vendor email="zhao_core_tel@163.com">moyu</vendor>
 
     <!-- 不设 until-build：新版本 IDE 不会被这个字段挡住 -->
-    <!-- since-build 231 = 2023.1：代码用到 ContentFactory.getInstance()（2022.3 起才有），
-         且 AnAction 需要声明 ActionUpdateThread，声明 203 会被 Plugin Verifier 判为不兼容 -->
-    <idea-version since-build="231"/>
+    <!-- since-build 223 = 2022.3：getActionUpdateThread() 返回的 ActionUpdateThread 类型
+         自 2022.3 才有，因此最低版本不能低于它；1.0.0（声明 203）已验证 2022.2.5+ 全部兼容 -->
+    <idea-version since-build="223"/>
 
     <!-- 只依赖平台核心。不依赖 JCEF、不声明任何 optional/config-file。 -->
     <depends>com.intellij.modules.platform</depends>
@@ -67,10 +67,10 @@
 
     <change-notes><![CDATA[
         <b>1.0.1 — compatibility fix</b><br/>
-        Raises the minimum IDE version to 2023.1 (build 231) and declares the update thread for both actions,
+        Raises the minimum IDE version to 2022.3 (build 223) and declares the update thread for both actions,
         so the plugin passes the Plugin Verifier without compatibility warnings. No functional changes.<br/><br/>
         <b>1.0.1 — 兼容性修复</b><br/>
-        最低 IDE 版本调整为 2023.1（231），并为两个 Action 声明执行线程，通过 Plugin Verifier 校验。功能无变化。<br/><br/>
+        最低 IDE 版本调整为 2022.3（223），并为两个 Action 声明执行线程，通过 Plugin Verifier 校验。功能无变化。<br/><br/>
         <b>1.0.0 — first public release</b><br/>
         A native Swing reader for Zhihu inside the IDE: hot list and recommendations on the left, a paragraph-rendered
         document view on the right. Full answer threads with comments and nested replies, author pages, search,
