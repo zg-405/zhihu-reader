@@ -1,5 +1,7 @@
 # 知乎阅读 · IntelliJ IDEA 原生文档视图插件
 
+[![JetBrains Marketplace](https://img.shields.io/badge/JetBrains-Marketplace-6E56CF?logo=jetbrains&logoColor=white)](https://plugins.jetbrains.com/plugin/37232-zhihu-reader-native-document-view-)
+[![Validate](https://github.com/zg-405/zhihu-reader/actions/workflows/validate.yml/badge.svg)](https://github.com/zg-405/zhihu-reader/actions/workflows/validate.yml)
 [![IDE 2023.1+](https://img.shields.io/badge/IDE-2023.1%2B-orange)](https://www.jetbrains.com/idea/)
 [![Java 8](https://img.shields.io/badge/Java-8-007396?logo=openjdk&logoColor=white)](https://adoptium.net/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -50,8 +52,14 @@
 
 ## 快速开始
 
+**推荐：从 JetBrains Marketplace 安装**
+
+打开插件页 [Zhihu Reader (Native Document View)](https://plugins.jetbrains.com/plugin/37232-zhihu-reader-native-document-view-)，点 **Install**；或在 IDE 内 `Settings / Preferences` → `Plugins` → `Marketplace` 搜索「Zhihu Reader」，安装后重启即可。后续更新也会在 IDE 内直接提示。
+
+**手动安装（离线 zip）**
+
 1. 卸载 / 禁用旧的「知乎摸鱼」插件（旧版快捷键会冲突）。
-2. 从 [Releases](https://github.com/zg-405/zhihu-reader/releases) 下载安装 zip（内含 `lib/*.jar`）。
+2. 从 [GitHub Releases](https://github.com/zg-405/zhihu-reader/releases) 下载安装 zip（内含 `lib/*.jar`）。
 3. IDEA → `Settings / Preferences` → `Plugins` → ⚙ → **Install Plugin from Disk...** → 选中该 zip。
 4. 重启 IDE，右侧边栏出现「知乎阅读」。
 
