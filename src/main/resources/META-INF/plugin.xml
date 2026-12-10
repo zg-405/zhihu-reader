@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<idea-plugin>
+    <id>com.moyu.zhihu.native.reader</id>
+    <name>Zhihu Reader (Native Document View)</name>
+    <version>1.0.0</version>
+    <vendor email="zhao_core_tel@163.com">moyu</vendor>
+
+    <!-- 不设 until-build：新版本 IDE 不会被这个字段挡住 -->
+    <idea-version since-build="203"/>
+
+    <!-- 只依赖平台核心。不依赖 JCEF、不声明任何 optional/config-file。 -->
+    <depends>com.intellij.modules.platform</depends>
+
+    <description><![CDATA[
+        <b>Zhihu Reader — native document view</b><br/>
+        Reads Zhihu (a Chinese Q&amp;A site) inside the IDE as a native Swing document view, not as an
+        embedded browser: no JCEF, no web view, no injected scripts.
+        <ul>
+            <li><b>Split layout</b>: hot list / recommendations / search results on the left, a paragraph-rendered document view on the right that follows the IDE theme.</li>
+            <li><b>Full answer threads</b>: click any list item to expand every answer of that question, sort by default or newest, and load more answers incrementally.</li>
+            <li><b>Comments</b>: open the comment thread of any answer, including nested replies.</li>
+            <li><b>Long answers</b>: expand or collapse a single answer without losing your scroll position.</li>
+            <li><b>Author pages</b>: author avatars are shown; click an avatar or name to browse that author's answers, 20 per page.</li>
+            <li><b>Search</b>: search posts or users from the toolbar.</li>
+            <li><b>Recently viewed</b>: reads the browsing history of the signed-in account, matching the site's own history page.</li>
+            <li><b>Video cards</b>: cover, title, duration, play count and author are rendered as a native card; "Play" opens the real MP4 URL in your system browser, and that URL can be copied.</li>
+            <li><b>Articles</b>: column articles are read in full inside the IDE, with images and author info.</li>
+            <li><b>Image modes</b>: cycle between text-only, thumbnails and full-size images; the mode and your reading position are remembered.</li>
+            <li><b>Write an answer</b>: an inline editor with plain text and basic Markdown, save as draft or publish. Publishing really submits the content to your account and makes it public, so a confirmation step is shown first.</li>
+            <li><b>Settings</b> under Settings | Tools | Zhihu Reader: font scale, long-answer collapse threshold, recommendation count, image mode, history write-back.</li>
+            <li><b>Shortcuts</b>: hide or show the whole window (boss key) and cycle image modes; both keys are configurable.</li>
+        </ul>
+        <b>Sign-in</b>: the plugin has no account or password login and loads no web view. Sign in to Zhihu in your own browser,
+        then paste the browser cookies into the plugin's "Set Cookie" dialog. Cookies are stored only in the local IDE
+        configuration, are sent to zhihu.com and to no other server, and can be cleared at any time.<br/>
+        <b>Network</b>: the plugin only requests the pages and data endpoints of Zhihu itself. It does not call third-party hosts,
+        does not inject scripts and does not modify page content. On network errors or rate limiting it backs off and retries,
+        and reports the reason in the UI instead of opening a browser.<br/>
+        <b>Disclaimer</b>: this is an unofficial third-party tool with no affiliation to Zhihu. All content is owned by its
+        original authors and by Zhihu; please follow Zhihu's terms of service when using it.
+        <hr/>
+        <b>知乎阅读（原生文档视图）</b><br/>
+        在 IDE 侧边栏用原生 Swing 控件读知乎，不是内嵌浏览器：不依赖 JCEF、不加载网页视图、不注入脚本。
+        <ul>
+            <li><b>左右分栏</b>：左侧「热榜 / 推荐」与搜索结果，右侧按段落渲染的文档视图，跟随 IDE 主题</li>
+            <li><b>完整回答列表</b>：点左侧条目即展开该问题的全部回答，支持「默认 / 最新」排序与「加载更多回答」</li>
+            <li><b>评论</b>：每条回答可「查看评论」，含楼中楼</li>
+            <li><b>长回答</b>：可「展开全文 / 收起该回答」，阅读位置不跳</li>
+            <li><b>答主主页</b>：显示答主头像，点头像或作者名进入 TA 的主页，按 20 条/页翻页查看</li>
+            <li><b>搜索</b>：顶部搜索支持「全部 / 用户」两个范围</li>
+            <li><b>最近浏览</b>：读取当前登录账号在知乎的浏览记录（与网页「最近浏览」一致）</li>
+            <li><b>视频卡片</b>：封面、标题、时长、播放数、作者以原生卡片展示；点「播放」用系统浏览器打开 mp4 直链，也可一键复制直链</li>
+            <li><b>专栏文章</b>：在插件内直接读全文（正文、配图、作者与计数）</li>
+            <li><b>图片三档</b>：「纯文字 / 缩略图 / 原图」循环切换，选择与阅读位置都会保留</li>
+            <li><b>写回答</b>：问题页可直接写，支持纯文本与基础 Markdown，可「存草稿」或「发布」；发布会把内容真实提交到你的账号并公开展示，提交前有二次确认</li>
+            <li><b>设置</b>：IDE 设置 → 工具 → 知乎阅读，可调字号倍率、长回答折叠阈值、推荐首条数、图片档位、最近浏览回写开关</li>
+            <li><b>快捷键</b>：一键隐藏整个窗口（老板键）、一键循环切换图片档位，均可自定义</li>
+        </ul>
+        <b>登录方式</b>：插件不做账号密码登录，也不加载网页视图。请在本机浏览器登录知乎后，把浏览器里的 Cookie
+        粘贴到插件的「设置 Cookie」里。Cookie 只保存在本机 IDE 配置中，除了发给知乎自身，不会发送到其它任何服务器，随时可一键清空。<br/>
+        <b>网络访问</b>：插件只访问知乎自身的页面与数据接口，不请求第三方地址、不注入脚本、不修改网页内容；
+        网络异常或请求受限时会稍作退避后重试，仍失败就在界面上说明原因，不会自动跳转浏览器。<br/>
+        <b>免责声明</b>：本插件为个人第三方工具，与知乎官方无关联。内容版权归原作者与知乎所有，使用前请遵守知乎的用户协议。
+    ]]></description>
+
+    <change-notes><![CDATA[
+        <b>1.0.0 — first public release</b><br/>
+        A native Swing reader for Zhihu inside the IDE: hot list and recommendations on the left, a paragraph-rendered
+        document view on the right. Full answer threads with comments and nested replies, author pages, search,
+        recently viewed, video cards with real MP4 links, column articles, three image modes, an inline answer editor,
+        and a settings page for font scale, collapse threshold, image mode and history write-back.<br/>
+        No embedded browser: the plugin does not load a web view, does not inject scripts and does not request third-party hosts.<br/><br/>
+        <b>1.0.0 — 首个公开版本</b><br/>
+        在 IDE 内用原生 Swing 控件阅读知乎：左侧热榜 / 推荐，右侧按段落渲染的文档视图。支持完整回答列表、
+        评论与楼中楼、答主主页、搜索、最近浏览、带真实 mp4 直链的视频卡片、专栏文章全文、图片三档切换、
+        内嵌写回答编辑器；设置项可调字号倍率、折叠阈值、图片档位与浏览记录回写。<br/>
+        不内嵌浏览器：不加载网页视图、不注入脚本、不请求第三方地址。
+    ]]></change-notes>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="知乎阅读"
+                    anchor="right"
+                    secondary="true"
+                    icon="/icons/zhihu.svg"
+                    factoryClass="com.moyu.reader.ZhihuToolWindowFactory"/>
+        <applicationService serviceImplementation="com.moyu.reader.ZhihuSettings"/>
+        <applicationConfigurable id="zhihu.reader.config"
+                                displayName="知乎阅读"
+                                instance="com.moyu.reader.ZhihuReaderConfigurable"/>
+    </extensions>
+
+    <actions>
+        <action id="ZhihuReader.Panic"
+                class="com.moyu.reader.PanicAction"
+                text="收起 / 呼出知乎阅读"
+                description="一键隐藏或显示知乎阅读窗口（快捷键可在插件内「老板键」按钮自定义）">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+        <action id="ZhihuReader.ImageToggle"
+                class="com.moyu.reader.ImageToggleAction"
+                text="切换知乎阅读图片显示"
+                description="一键在「纯文字 / 缩略图 / 原图」三档间循环（快捷键可在插件内「老板键」按钮自定义）">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
