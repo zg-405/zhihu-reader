@@ -72,6 +72,10 @@ if readme and "marketplace/01-main.png" not in readme:
     errors.append("README does not reference marketplace/01-main.png")
 if not (ROOT / "marketplace/01-main.png").is_file():
     errors.append("missing screenshot: marketplace/01-main.png")
+if readme and "marketplace/02-full-window.jpg" not in readme:
+    errors.append("README does not reference marketplace/02-full-window.jpg")
+if not (ROOT / "marketplace/02-full-window.jpg").is_file():
+    errors.append("missing screenshot: marketplace/02-full-window.jpg")
 
 if errors:
     print("\nFAILED:", file=sys.stderr)

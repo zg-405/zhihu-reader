@@ -16,7 +16,9 @@
     <description><![CDATA[
         <b>Zhihu Reader — native document view</b><br/>
         Reads Zhihu (a Chinese Q&amp;A site) inside the IDE as a native Swing document view, not as an
-        embedded browser: no JCEF, no web view, no injected scripts.
+        embedded browser: no JCEF, no web view, no injected scripts.<br/><br/>
+        <img src="https://raw.githubusercontent.com/zg-405/zhihu-reader/main/marketplace/01-main.png" width="720" alt="Zhihu Reader main view: hot list on the left, rendered answer on the right"/><br/>
+        <img src="https://raw.githubusercontent.com/zg-405/zhihu-reader/main/marketplace/02-full-window.jpg" width="720" alt="Zhihu Reader in the IDE workspace: editor on the left, reader side panel on the right"/><br/>
         <ul>
             <li><b>Split layout</b>: hot list / recommendations / search results on the left, a paragraph-rendered document view on the right that follows the IDE theme.</li>
             <li><b>Full answer threads</b>: click any list item to expand every answer of that question, sort by default or newest, and load more answers incrementally.</li>
@@ -42,7 +44,9 @@
         original authors and by Zhihu; please follow Zhihu's terms of service when using it.
         <hr/>
         <b>知乎阅读（原生文档视图）</b><br/>
-        在 IDE 侧边栏用原生 Swing 控件读知乎，不是内嵌浏览器：不依赖 JCEF、不加载网页视图、不注入脚本。
+        在 IDE 侧边栏用原生 Swing 控件读知乎，不是内嵌浏览器：不依赖 JCEF、不加载网页视图、不注入脚本。<br/><br/>
+        <img src="https://raw.githubusercontent.com/zg-405/zhihu-reader/main/marketplace/01-main.png" width="720" alt="知乎阅读主界面：左侧热榜，右侧渲染后的回答"/><br/>
+        <img src="https://raw.githubusercontent.com/zg-405/zhihu-reader/main/marketplace/02-full-window.jpg" width="720" alt="知乎阅读在 IDE 工作区中的完整视图：左侧代码编辑器，右侧阅读侧边栏"/><br/>
         <ul>
             <li><b>左右分栏</b>：左侧「热榜 / 推荐」与搜索结果，右侧按段落渲染的文档视图，跟随 IDE 主题</li>
             <li><b>完整回答列表</b>：点左侧条目即展开该问题的全部回答，支持「默认 / 最新」排序与「加载更多回答」</li>
@@ -70,7 +74,8 @@
         List hover, selection and code blocks now follow the IDE theme instead of hard-coded light colors,
         so no light-gray blocks appear in dark themes.<br/><br/>
         <b>1.0.2 — 深色主题配色修复</b><br/>
-        列表悬停、选中与代码块配色改为跟随 IDE 主题，不再写死浅色，深色主题下不再出现浅灰色块。<br/><br/>
+        列表悬停、选中与代码块配色改为跟随 IDE 主题，不再写死浅色，深色主题下不再出现浅灰色块；
+        详情页新增完整工作区展示图，便于了解左右分栏与主题适配效果。<br/><br/>
         <b>1.0.1 — compatibility fix</b><br/>
         Raises the minimum IDE version to 2023.1 (build 231) and declares the update thread for both actions,
         so the plugin passes the Plugin Verifier without compatibility warnings. No functional changes.<br/><br/>
