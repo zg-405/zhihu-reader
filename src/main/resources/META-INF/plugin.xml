@@ -2,7 +2,7 @@
 <idea-plugin>
     <id>com.moyu.zhihu.native.reader</id>
     <name>Zhihu Reader (Native Document View)</name>
-    <version>1.0.1</version>
+    <version>1.0.2</version>
     <vendor email="zhao_core_tel@163.com">moyu</vendor>
 
     <!-- 不设 until-build：新版本 IDE 不会被这个字段挡住 -->
@@ -66,6 +66,11 @@
     ]]></description>
 
     <change-notes><![CDATA[
+        <b>1.0.2 — dark theme color fix</b><br/>
+        List hover, selection and code blocks now follow the IDE theme instead of hard-coded light colors,
+        so no light-gray blocks appear in dark themes.<br/><br/>
+        <b>1.0.2 — 深色主题配色修复</b><br/>
+        列表悬停、选中与代码块配色改为跟随 IDE 主题，不再写死浅色，深色主题下不再出现浅灰色块。<br/><br/>
         <b>1.0.1 — compatibility fix</b><br/>
         Raises the minimum IDE version to 2023.1 (build 231) and declares the update thread for both actions,
         so the plugin passes the Plugin Verifier without compatibility warnings. No functional changes.<br/><br/>

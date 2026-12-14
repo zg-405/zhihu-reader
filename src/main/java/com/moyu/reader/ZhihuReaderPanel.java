@@ -403,7 +403,8 @@ public final class ZhihuReaderPanel extends JPanel implements Disposable {
         activePanel = this;
 
         doc.setLayout(new BoxLayout(doc, BoxLayout.Y_AXIS));
-        doc.setBackground(UIManagerColor("List.background", Color.WHITE));
+        doc.setBackground(UIManagerColor("List.background",
+                isDarkTheme() ? new Color(0x1e, 0x1e, 0x1e) : Color.WHITE));
         docScroll = new JScrollPane(doc);
         docScroll.getVerticalScrollBar().setUnitIncrement(18);
         // 正文宽度跟着窗口走，不允许出现横向滚动条
@@ -603,7 +604,8 @@ public final class ZhihuReaderPanel extends JPanel implements Disposable {
     private JPanel buildLeft() {
         list.setCellRenderer(new ItemRenderer());
         list.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        list.setBackground(UIManagerColor("List.background", Color.WHITE));
+        list.setBackground(UIManagerColor("List.background",
+                isDarkTheme() ? new Color(0x1e, 0x1e, 0x1e) : Color.WHITE));
         JScrollPane scroll = new JScrollPane(list);
         scroll.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
         scroll.setBorder(BorderFactory.createEmptyBorder());
@@ -2409,8 +2411,13 @@ public final class ZhihuReaderPanel extends JPanel implements Disposable {
         ta.setEmojiEnabled(false); // 代码里可能有 [xxx] 字样，绝不能当表情替换
         int size = Math.max(11, (int) bodyFont().getSize2D());
         ta.setFont(new Font(Font.MONOSPACED, Font.PLAIN, size));
-        ta.setForeground(new Color(0x1a, 0x1a, 0x1a));
-        ta.setBackground(new Color(0xf4, 0xf5, 0xf7));
+        boolean dark = isDarkTheme();
+        Color codeBg = dark ? UIManagerColor("Editor.background", new Color(0x2b, 0x2b, 0x2b))
+                : new Color(0xf4, 0xf5, 0xf7);
+        Color codeFg = dark ? UIManagerColor("Editor.foreground", new Color(0xd4, 0xd4, 0xd4))
+                : new Color(0x1a, 0x1a, 0x1a);
+        ta.setForeground(codeFg);
+        ta.setBackground(codeBg);
         ta.setBorder(BorderFactory.createEmptyBorder(8, 10, 8, 10));
         ta.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
@@ -2430,9 +2437,11 @@ public final class ZhihuReaderPanel extends JPanel implements Disposable {
         JScrollPane sp = new JScrollPane(ta);
         sp.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
         sp.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        sp.setBorder(BorderFactory.createLineBorder(new Color(0xd8, 0xda, 0xde), 1));
+        sp.setBorder(BorderFactory.createLineBorder(
+                dark ? UIManagerColor("Separator.foreground", new Color(0x50, 0x50, 0x50))
+                        : new Color(0xd8, 0xda, 0xde), 1));
         sp.setOpaque(true);
-        sp.setBackground(new Color(0xf4, 0xf5, 0xf7));
+        sp.setBackground(codeBg);
         int viewH = Math.min(naturalH, 300);
         sp.setPreferredSize(new Dimension(contentWidth(), viewH + 2));
         doc.add(Box.createVerticalStrut(4));
@@ -3598,7 +3607,7 @@ public final class ZhihuReaderPanel extends JPanel implements Disposable {
         } catch (Throwable ignored) {
             // 读取失败（如非 jar 运行、IDE 沙箱限制）用内置常量兜底
         }
-        return "1.0.1"; // 与 plugin.xml 的 version 同步；仅作读取失败时的兜底
+        return "1.0.2"; // 与 plugin.xml 的 version 同步；仅作读取失败时的兜底
     }
 
     private void showHelp() {
@@ -3943,6 +3952,32 @@ public final class ZhihuReaderPanel extends JPanel implements Disposable {
         return c == null ? fallback : c;
     }
 
+    /** 由 IDE 背景亮度判断是否深色主题；取不到时按浅色处理。 */
+    private static boolean isDarkTheme() {
+        Color bg = javax.swing.UIManager.getColor("List.background");
+        if (bg == null) bg = javax.swing.UIManager.getColor("Panel.background");
+        if (bg == null) return false;
+        return (0.299 * bg.getRed() + 0.587 * bg.getGreen() + 0.114 * bg.getBlue()) / 255.0 < 0.5;
+    }
+
+    /** 列表项悬停底色：深色主题下跟随主题，避免浅色主题硬编码的浅蓝块。 */
+    private static Color hoverBackground(Color normalBg, Color selBg) {
+        double lum = (0.299 * normalBg.getRed()
+                + 0.587 * normalBg.getGreen()
+                + 0.114 * normalBg.getBlue()) / 255.0;
+        if (lum < 0.5) {
+            return blend(normalBg, selBg, 0.28f);
+        }
+        return new Color(236, 242, 248);
+    }
+
+    private static Color blend(Color a, Color b, float ratio) {
+        return new Color(
+                Math.round(a.getRed() + (b.getRed() - a.getRed()) * ratio),
+                Math.round(a.getGreen() + (b.getGreen() - a.getGreen()) * ratio),
+                Math.round(a.getBlue() + (b.getBlue() - a.getBlue()) * ratio));
+    }
+
     private static Font UIManagerFont() {
         Font f = javax.swing.UIManager.getFont("Label.font");
         return f == null ? new Font(Font.DIALOG, Font.PLAIN, 12) : f;
@@ -3989,12 +4024,16 @@ public final class ZhihuReaderPanel extends JPanel implements Disposable {
                                                       boolean selected, boolean hasFocus) {
             // 本机会话内「已读」标记：读过的条目置灰 + 打勾（不写任何账号数据）
             boolean read = readKeys.contains(readKey(item));
-            Color selBg = UIManagerColor("List.selectionBackground", new Color(210, 225, 245));
-            Color normalBg = UIManagerColor("List.background", Color.WHITE);
+            Color normalBg = UIManagerColor("List.background",
+                    isDarkTheme() ? new Color(0x1e, 0x1e, 0x1e) : Color.WHITE);
+            Color selBg = UIManagerColor("List.selectionBackground",
+                    isDarkTheme() ? new Color(48, 63, 89) : new Color(210, 225, 245));
+            Color selFg = UIManagerColor("List.selectionForeground",
+                    isDarkTheme() ? new Color(232, 236, 242) : Color.BLACK);
             Color bg = selected ? selBg
-                    : (index == hoveredIndex ? new Color(236, 242, 248) : normalBg);
+                    : (index == hoveredIndex ? hoverBackground(normalBg, selBg) : normalBg);
             Color fg = selected
-                    ? UIManagerColor("List.selectionForeground", Color.BLACK)
+                    ? selFg
                     : UIManagerColor("List.foreground", Color.DARK_GRAY);
             setBackground(bg);
             title.setForeground(read && !selected

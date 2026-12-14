@@ -116,7 +116,8 @@ public final class ZhihuReaderConfigurable implements Configurable {
         t.setFont(t.getFont().deriveFont(Font.BOLD, 12f));
         JLabel h = new JLabel(hint);
         h.setFont(h.getFont().deriveFont(Font.PLAIN, 11f));
-        h.setForeground(java.awt.Color.GRAY);
+        java.awt.Color hintFg = javax.swing.UIManager.getColor("Label.disabledForeground");
+        h.setForeground(hintFg != null ? hintFg : java.awt.Color.GRAY);
         p.add(t);
         p.add(h);
         p.add(Box.createVerticalStrut(2));
